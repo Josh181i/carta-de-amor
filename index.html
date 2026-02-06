@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor - Cada Día Mejor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0c0c0c;
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        /* Animación de pareja besándose - AHORA VISIBLE */
+        .couple-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.25;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .couple-container.kiss-active {
+            opacity: 0.4;
+        }
+        
+        .couple {
+            width: 500px;
+            height: 500px;
+            position: relative;
+            animation: couple-float 8s ease-in-out infinite;
+        }
+        
+        .person {
+            position: absolute;
+            width: 150px;
+            height: 250px;
+            transition: transform 1.5s ease;
+        }
+        
+        .person-1 {
+            left: 100px;
+        }
+        
+        .person-2 {
+            right: 100px;
+        }
+        
+        .head {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(145deg, #ff6666, #cc3333);
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: transform 0.8s ease;
+        }
+        
+        .person-2 .head {
+            background: linear-gradient(145deg, #ff3366, #b30047);
+        }
+        
+        .face {
+            width: 65px;
+            height: 65px;
+            position: relative;
+        }
+        
+        .eye {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #0c0c0c;
+            border-radius: 50%;
+            top: 20px;
+        }
+        
+        .eye-left {
+            left: 8px;
+        }
+        
+        .eye-right {
+            right: 8px;
+        }
+        
+        .mouth {
+            position: absolute;
+            width: 25px;
+            height: 12px;
+            background-color: #0c0c0c;
+            border-radius: 0 0 15px 15px;
+            bottom: 15px;
+            left: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .body {
+            position: absolute;
+            width: 75px;
+            height: 125px;
+            background: linear-gradient(145deg, #990000, #660000);
+            top: 100px;
+            left: 37px;
+            border-radius: 35px 35px 0 0;
+        }
+        
+        .person-2 .body {
+            background: linear-gradient(145deg, #cc0000, #990000);
+        }
+        
+        .heart-kiss {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            top: 50px;
+            left: 210px;
+            color: #ff3366;
+            font-size: 5rem;
+            animation: heart-beat 1.5s ease-in-out infinite;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.8s ease;
+        }
+        
+        .heart-kiss.kiss-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        h1 {
+            color: #ff3366;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 51, 102, 0.7);
+            letter-spacing: 1px;
+            background: rgba(12, 12, 12, 0.8);
+            padding: 10px 30px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .subtitle {
+            color: #ffcccc;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            background: rgba(102, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        .heart-container {
+            position: relative;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .heart {
+            color: #ff3366;
+            font-size: 3.5rem;
+            text-shadow: 0 0 25px rgba(255, 51, 102, 0.9);
+        }
+        
+        .envelope-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0 40px;
+        }
+        
+        .envelope {
+            width: 500px;
+            height: 350px;
+            background: linear-gradient(145deg, #8b0000, #ff0000);
+            position: relative;
+            cursor: pointer;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.6);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .envelope:hover {
+            transform: scale(1.03);
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-top: 150px solid #b30000;
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 2;
+        }
+        
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #b30000, #ff1a1a);
+            border-radius: 0 0 15px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        
+        .envelope-heart {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 6rem;
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+        }
+        
+        .message {
+            width: 480px;
+            height: 330px;
+            background: linear-gradient(145deg, #1a0000, #330000);
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transform: translateY(380px);
+            transition: transform 1.2s ease;
+            z-index: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .message-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #f9d5d5;
+        }
+        
+        .message-title {
+            color: #ff6666;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 102, 102, 0.5);
+        }
+        
+        .message-subtitle {
+            color: #ff9999;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .message-signature {
+            margin-top: 30px;
+            text-align: right;
+            color: #ff9999;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 1.4rem;
+            border-top: 1px solid #ff6666;
+            padding-top: 15px;
+        }
+        
+        .message-date {
+            text-align: center;
+            color: #cc9999;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .envelope.open .message {
+            transform: translateY(0);
+            z-index: 3;
+        }
+        
+        .instructions {
+            text-align: center;
+            color: #ffcccc;
+            margin-top: 15px;
+            font-size: 1.3rem;
+            max-width: 500px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(255, 51, 102, 0.15);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+        }
+        
+        .motivation-section {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(51, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 51, 102, 0.2);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #ff6666;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 102, 102, 0.5);
+        }
+        
+        .motivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .motivation-card {
+            background: linear-gradient(145deg, #330000, #660000);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(102, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .motivation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff3366, #ff6699);
+        }
+        
+        .motivation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 51, 102, 0.4);
+        }
+        
+        .motivation-icon {
+            font-size: 3.5rem;
+            color: #ff9999;
+            margin-bottom: 20px;
+        }
+        
+        .motivation-title {
+            font-size: 1.5rem;
+            color: #ffcccc;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .motivation-text {
+            font-size: 1.1rem;
+            color: #e6b3b3;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: #cc9999;
+            font-size: 1.1rem;
+            width: 100%;
+            max-width: 900px;
+            border-top: 1px solid rgba(255, 51, 102, 0.3);
+        }
+        
+        .footer-heart {
+            color: #ff3366;
+            animation: heart-beat 1.5s infinite;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+        
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 51, 102, 0.15);
+            font-size: 1.8rem;
+            animation: float-heart 20s infinite linear;
+        }
+        
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        @keyframes heart-beat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        @keyframes couple-float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(1deg);
+            }
+            75% {
+                transform: translateY(10px) rotate(-1deg);
+            }
+        }
+        
+        @keyframes kiss {
+            0% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(-30px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes kiss-2 {
+            0% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(30px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+        
+        /* Responsive para móviles */
+        @media (max-width: 900px) {
+            .couple {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .person {
+                width: 120px;
+                height: 200px;
+            }
+            
+            .person-1 {
+                left: 70px;
+            }
+            
+            .person-2 {
+                right: 70px;
+            }
+            
+            .head {
+                width: 80px;
+                height: 80px;
+                left: 20px;
+            }
+            
+            .body {
+                width: 60px;
+                height: 100px;
+                top: 80px;
+                left: 30px;
+            }
+            
+            .heart-kiss {
+                width: 60px;
+                height: 60px;
+                font-size: 4rem;
+                top: 40px;
+                left: 170px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .envelope {
+                width: 450px;
+                height: 320px;
+            }
+            
+            .envelope-flap {
+                border-left-width: 225px;
+                border-right-width: 225px;
+                border-top-width: 140px;
+            }
+            
+            .message {
+                width: 430px;
+                height: 300px;
+                padding: 30px;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+            
+            .motivation-card {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+                padding: 10px 20px;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                padding: 8px 15px;
+            }
+            
+            .envelope {
+                width: 350px;
+                height: 280px;
+            }
+            
+            .envelope-flap {
+                border-left-width: 175px;
+                border-right-width: 175px;
+                border-top-width: 120px;
+            }
+            
+            .message {
+                width: 330px;
+                height: 260px;
+                padding: 20px;
+            }
+            
+            .message-content {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            .message-title {
+                font-size: 1.7rem;
+                margin-bottom: 15px;
+            }
+            
+            .message-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+            
+            .message-signature {
+                font-size: 1.1rem;
+                margin-top: 15px;
+            }
+            
+            .motivation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .couple {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .person {
+                width: 100px;
+                height: 170px;
+            }
+            
+            .person-1 {
+                left: 50px;
+            }
+            
+            .person-2 {
+                right: 50px;
+            }
+            
+            .head {
+                width: 70px;
+                height: 70px;
+                left: 15px;
+            }
+            
+            .body {
+                width: 50px;
+                height: 90px;
+                top: 70px;
+                left: 25px;
+            }
+            
+            .heart-kiss {
+                width: 50px;
+                height: 50px;
+                font-size: 3rem;
+                top: 35px;
+                left: 135px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="hearts-bg"></div>
+    
+    <!-- Animación de pareja besándose - AHORA VISIBLE -->
+    <div class="couple-container" id="couple-container">
+        <div class="couple">
+            <div class="person person-1" id="person-1">
+                <div class="head">
+                    <div class="face">
+                        <div class="eye eye-left"></div>
+                        <div class="eye eye-right"></div>
+                        <div class="mouth" id="mouth-1"></div>
+                    </div>
+                </div>
+                <div class="body"></div>
+            </div>
+            <div class="person person-2" id="person-2">
+                <div class="head">
+                    <div class="face">
+                        <div class="eye eye-left"></div>
+                        <div class="eye eye-right"></div>
+                        <div class="mouth" id="mouth-2"></div>
+                    </div>
+                </div>
+                <div class="body"></div>
+            </div>
+            <div class="heart-kiss" id="heart-kiss">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="header">
+        <h1>Para Mi Amorcito - Cada Día Mejor</h1>
+        <div class="heart-container">
+            <i class="fas fa-heart heart"></i>
+        </div>
+        <p class="subtitle">Una carta de amor y motivación para que cada día sea mejor que el anterior</p>
+    </div>
+    
+    <div class="envelope-container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <i class="fas fa-heart envelope-heart"></i>
+            </div>
+            <div class="message" id="message">
+                <div class="message-title">Mi Amor y Mi Motivación</div>
+                <div class="message-subtitle">Hoy será mejor que ayer, y mañana mejor que hoy</div>
+                <div class="message-content">
+                    <p>Mi vida, no solo te quiero profundamente, sino que también quiero que cada día de tu vida sea más brillante que el anterior. Eres una persona increíble que merece toda la felicidad del mundo.</p>
+                    <p>Recuerda que los días difíciles pasan, pero nuestro cariño permanece. Juntos podemos superar cualquier obstáculo y convertir cada desafío en una oportunidad para crecer y fortalecernos.</p>
+                    <p>Hoy te prometo no solo cuidarte, respetarte, valorarte y quererte, sino también apoyarte en cada meta, celebrar cada logro y estar a tu lado en cada paso del camino. Juntos haremos que cada día sea una nueva aventura llena de cositas lindas y superación.</p>
+                </div>
+                <div class="message-signature">Tu compañero de vida y sueños</div>
+                <div class="message-date">Cada día a tu lado es un regalo</div>
+            </div>
+        </div>
+        <p class="instructions">Toca la carta para abrirla y ver nuestro mensaje especial</p>
+    </div>
+    
+    <div class="motivation-section">
+        <h2 class="section-title">Claves para un Día Mejor</h2>
+        <div class="motivation-grid">
+            <div class="motivation-card">
+                <div class="motivation-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="motivation-title">Comienza con Gratitud</div>
+                <div class="motivation-text">Empieza cada día agradeciendoa Diosito por lo que tienes, por nuestro cariño y por las oportunidades que te esperan. La gratitud atrae más bendiciones.</div>
+            </div>
+            <div class="motivation-card">
+                <div class="motivation-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="motivation-title">Cuida Tu Corazón</div>
+                <div class="motivation-text">Tu bienestar emocional es tan importante como el físico. Recuerda que aqui estare para apoyarte en todo momento.</div>
+            </div>
+            <div class="motivation-card">
+                <div class="motivation-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="motivation-title">Pequeñas Metas</div>
+                <div class="motivation-text">Establece metas alcanzables cada día. Celebrar los pequeños logros te dará la motivación para alcanzar los grandes sueños.</div>
+            </div>
+            <div class="motivation-card">
+                <div class="motivation-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="motivation-title">Juntos Somos Más</div>
+                <div class="motivation-text">Recuerda que no estás sola. Juntos podemos enfrentar cualquier desafío y hacer que cada día sea una victoria compartida.</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Hecho con <i class="fas fa-heart footer-heart"></i> para recordarte lo especial que eres</p>
+        <p>Cada día contigo es una bendición y una oportunidad para crecer juntos</p>
+    </div>
+
+    <script>
+        // Crear corazones flotantes en el fondo
+        const heartsBg = document.getElementById('hearts-bg');
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 25 + 15) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsBg.appendChild(heart);
+        }
+        
+        // Elementos para la animación del beso
+        const coupleContainer = document.getElementById('couple-container');
+        const person1 = document.getElementById('person-1');
+        const person2 = document.getElementById('person-2');
+        const mouth1 = document.getElementById('mouth-1');
+        const mouth2 = document.getElementById('mouth-2');
+        const heartKiss = document.getElementById('heart-kiss');
+        
+        // Abrir y cerrar la carta al hacer clic
+        const envelope = document.getElementById('envelope');
+        const message = document.getElementById('message');
+        let isOpen = false;
+        
+        envelope.addEventListener('click', function() {
+            if (!isOpen) {
+                envelope.classList.add('open');
+                isOpen = true;
+                
+                // Animación de la pareja besándose
+                coupleContainer.classList.add('kiss-active');
+                
+                // Personas se acercan para besarse
+                person1.style.transform = 'translateX(30px)';
+                person2.style.transform = 'translateX(-30px)';
+                
+                // Cambiar forma de las bocas para beso
+                mouth1.style.borderRadius = '50%';
+                mouth1.style.width = '15px';
+                mouth1.style.height = '15px';
+                mouth1.style.left = '25px';
+                mouth1.style.bottom = '12px';
+                
+                mouth2.style.borderRadius = '50%';
+                mouth2.style.width = '15px';
+                mouth2.style.height = '15px';
+                mouth2.style.left = '25px';
+                mouth2.style.bottom = '12px';
+                
+                // Mostrar corazón del beso
+                heartKiss.classList.add('kiss-active');
+                
+                // Agregar efecto de latido al corazón de la carta
+                const envelopeHeart = document.querySelector('.envelope-heart');
+                envelopeHeart.style.animation = 'heart-beat 1s ease-in-out 3';
+                
+                // Cambiar el texto de instrucciones
+                document.querySelector('.instructions').textContent = 'La pareja se da un beso cada vez que abres la carta ❤️';
+                
+                // Reproducir sonido de carta abriéndose (simulado con vibración en móviles)
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100, 50, 100]);
+                }
+                
+                // Hacer que los corazones del fondo se animen más rápido
+                document.querySelectorAll('.heart-bg').forEach(heart => {
+                    heart.style.animationDuration = '10s';
+                });
+            } else {
+                envelope.classList.remove('open');
+                isOpen = false;
+                
+                // Revertir animación del beso
+                setTimeout(() => {
+                    coupleContainer.classList.remove('kiss-active');
+                    person1.style.transform = 'translateX(0)';
+                    person2.style.transform = 'translateX(0)';
+                    
+                    // Volver a la forma original de las bocas
+                    mouth1.style.borderRadius = '0 0 15px 15px';
+                    mouth1.style.width = '25px';
+                    mouth1.style.height = '12px';
+                    mouth1.style.left = '20px';
+                    mouth1.style.bottom = '15px';
+                    
+                    mouth2.style.borderRadius = '0 0 15px 15px';
+                    mouth2.style.width = '25px';
+                    mouth2.style.height = '12px';
+                    mouth2.style.left = '20px';
+                    mouth2.style.bottom = '15px';
+                    
+                    // Ocultar corazón del beso
+                    heartKiss.classList.remove('kiss-active');
+                }, 500);
+                
+                // Restaurar el texto de instrucciones
+                document.querySelector('.instructions').textContent = 'Toca la carta para abrirla y ver nuestro mensaje especial';
+                
+                // Vibración al cerrar
+                if (navigator.vibrate) {
+                    navigator.vibrate(100);
+                }
+                
+                // Restaurar velocidad normal de corazones
+                document.querySelectorAll('.heart-bg').forEach(heart => {
+                    heart.style.animationDuration = '20s';
+                });
+            }
+        });
+        
+        // Efecto de latido en el corazón del encabezado
+        setInterval(() => {
+            const heart = document.querySelector('.heart');
+            heart.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                heart.style.transform = 'scale(1)';
+            }, 300);
+        }, 2000);
+        
+        // Hacer que la pareja se acerque y se aleje periódicamente (cuando la carta está cerrada)
+        setInterval(() => {
+            if (!isOpen) {
+                const couple = document.querySelector('.couple');
+                couple.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    couple.style.transform = 'scale(1)';
+                }, 1000);
+            }
+        }, 5000);
+        
+        // Mensajes motivacionales aleatorios al mantener presionada la carta (para móviles)
+        let tapTimer;
+        envelope.addEventListener('touchstart', function() {
+            tapTimer = setTimeout(() => {
+                if (!isOpen) {
+                    // Mostrar mensaje motivacional secreto
+                    const originalTitle = document.querySelector('.message-title').textContent;
+                    const originalSubtitle = document.querySelector('.message-subtitle').textContent;
+                    const originalContent = document.querySelector('.message-content').innerHTML;
+                    
+                    const motivationalMessages = [
+                        {
+                            title: "Eres Más Fuerte de lo que Piensas",
+                            subtitle: "Superarás cualquier obstáculo",
+                            content: `<p>Recuerda que dentro de ti hay una fuerza increíble. Los desafíos son temporales, pero tu fortaleza y nuestro amor son permanentes.</p><p>Confía en ti mismo/a tanto como yo confío en ti. Juntos somos invencibles.</p>`
+                        },
+                        {
+                            title: "Hoy es una Oportunidad",
+                            subtitle: "Para crecer, amar y ser feliz",
+                            content: `<p>Cada amanecer trae nuevas posibilidades. Hoy puedes elegir ser feliz, puedes elegir avanzar, puedes elegir amarte a ti mismo/a tanto como yo te amo.</p><p>No subestimes el poder de un día positivo.</p>`
+                        },
+                        {
+                            title: "Pequeños Pasos, Grandes Cambios",
+                            subtitle: "Cada esfuerzo cuenta",
+                            content: `<p>No necesitas cambiar todo de una vez. Un pequeño paso hoy, otro mañana... así se construyen los sueños.</p><p>Estoy aquí para celebrar cada pequeño logro contigo.</p>`
+                        }
+                    ];
+                    
+                    const randomMessage = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+                    
+                    document.querySelector('.message-title').textContent = randomMessage.title;
+                    document.querySelector('.message-subtitle').textContent = randomMessage.subtitle;
+                    document.querySelector('.message-content').innerHTML = randomMessage.content;
+                    
+                    // Volver al mensaje original después de 4 segundos
+                    setTimeout(() => {
+                        if (!isOpen) {
+                            document.querySelector('.message-title').textContent = originalTitle;
+                            document.querySelector('.message-subtitle').textContent = originalSubtitle;
+                            document.querySelector('.message-content').innerHTML = originalContent;
+                        }
+                    }, 4000);
+                }
+            }, 800);
+        });
+        
+        envelope.addEventListener('touchend', function() {
+            clearTimeout(tapTimer);
+        });
+        
+        // Efecto especial al pasar el ratón sobre las tarjetas motivacionales
+        document.querySelectorAll('.motivation-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.motivation-icon i');
+                icon.style.transform = 'rotate(15deg) scale(1.2)';
+                icon.style.color = '#ff3366';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.motivation-icon i');
+                icon.style.transform = 'rotate(0deg) scale(1)';
+                icon.style.color = '#ff9999';
+            });
+        });
+        
+        // Animación de beso automática cada 30 segundos (solo cuando la carta está cerrada)
+        setInterval(() => {
+            if (!isOpen) {
+                // Simular un beso rápido
+                person1.style.transform = 'translateX(15px)';
+                person2.style.transform = 'translateX(-15px)';
+                heartKiss.classList.add('kiss-active');
+                
+                setTimeout(() => {
+                    person1.style.transform = 'translateX(0)';
+                    person2.style.transform = 'translateX(0)';
+                    heartKiss.classList.remove('kiss-active');
+                }, 1000);
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
